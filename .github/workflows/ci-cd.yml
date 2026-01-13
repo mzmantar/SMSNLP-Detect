@@ -33,6 +33,31 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install DVC (S3/MinIO support)
+        run: |
+          pip install "dvc[s3]"
+
+      - name: Configure DVC remote (MinIO)
+        env:
+          MINIO_ENDPOINT: ${{ secrets.MINIO_ENDPOINT }}
+          DVC_BUCKET: ${{ secrets.DVC_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.MINIO_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+        run: |
+          set -e
+          # Add remote if missing (idempotent)
+          dvc remote add -d minio s3://$DVC_BUCKET/dvc || true
+          dvc remote modify minio endpointurl $MINIO_ENDPOINT
+          dvc remote modify minio use_ssl false || true
+
+      - name: Pull data & models from DVC remote
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.MINIO_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+        run: |
+          # Try to fetch tracked data and models from the configured remote
+          dvc pull -r minio || echo "No files pulled or pull failed"
+
       - name: Check if model exists
         id: check_model
         run: |

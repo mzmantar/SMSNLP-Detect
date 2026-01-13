@@ -23,8 +23,12 @@ COPY requirements.txt /build/requirements.txt
 RUN python -m pip install --upgrade pip setuptools wheel && \
     pip wheel --no-cache-dir -r /build/requirements.txt -w /wheels || true
 
-# Copier code source
-COPY . /build/app
+# Copier uniquement le code nécessaire pour construire l'application
+# (les gros dossiers `data/`, `models/`, `mlruns/` sont exclus via .dockerignore)
+COPY src/ /build/app/src/
+COPY api/ /build/app/api/
+COPY predict.py /build/app/predict.py
+COPY requirements.txt /build/requirements.txt
 
 # =========================
 # Stage 2: Runtime
@@ -40,8 +44,8 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends wget ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
-# Installer DVC (avec support GDrive/S3 si nécessaire)
-RUN pip install --upgrade pip && pip install dvc[gdrive]
+# Installer DVC (avec support S3/MinIO)
+RUN pip install --upgrade pip && pip install "dvc[s3]"
 
 # Copier wheels et installer
 COPY --from=builder /wheels /wheels

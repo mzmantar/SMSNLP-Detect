@@ -44,13 +44,11 @@ mlflow.db
 # Données, modèles et artefacts lourds
 data/
 mlruns/
-models/*/best_model/*.safetensors
-models/*/best_model/tokenizer.*
-models/*/best_model/*.model
-models/*/best_model/config.json
-models/*/best_model/tokenizer.json
-models/*/best_model/special_tokens_map.json
-models/*/best_model/tokenizer_config.json
+models/
+# Si besoin d'exceptions, ajouter spécifiquement ici (ex: petits utilitaires)
+# Exclure aussi les modèles de trial ou caches locaux
+models/*/trial/
+models/nltk_data/
 
 # Docker / Compose
 docker-compose.override.yml
