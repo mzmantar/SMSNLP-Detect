@@ -1,0 +1,61 @@
+# Exclure le contrôle de version
+.git
+.gitignore
+.github
+
+# Fichiers Python et caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# Paquets et build
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+env files and secrets
+.env
+.env.*
+
+# Logs et bases locales
+*.log
+*.sqlite3
+*.db
+mlflow.db
+
+# Données, modèles et artefacts lourds
+data/
+mlruns/
+models/*/best_model/*.safetensors
+models/*/best_model/tokenizer.*
+models/*/best_model/*.model
+models/*/best_model/config.json
+models/*/best_model/tokenizer.json
+models/*/best_model/special_tokens_map.json
+models/*/best_model/tokenizer_config.json
+
+# Docker / Compose
+docker-compose.override.yml
+Dockerfile.local
+
+# Clés et certificats
+*.pem
+*.key

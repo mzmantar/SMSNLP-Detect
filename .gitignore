@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# pip / build
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and databases
+*.log
+logs/
+*.sqlite3
+*.db
+mlflow.db
+
+# Test cache
+.pytest_cache/
+
+# ML runs and large model artifacts
+mlruns/
+models/
+models/*/best_model/*.safetensors
+models/*/best_model/tokenizer.*
+models/*/best_model/*.model
+models/*/best_model/config.json
+models/*/best_model/tokenizer.json
+models/*/best_model/special_tokens_map.json
+models/*/best_model/tokenizer_config.json
+data/
+
+# DVC
+.dvc/cache/
+.dvc/tmp/
+.dvcignore
+
+# Environment / secrets
+.env
+.env.*
+
+# Docker
+*.tar
+docker-compose.override.yml
+
+# Misc
+*.pem
+*.key
+
+

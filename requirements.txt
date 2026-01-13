@@ -1,0 +1,60 @@
+# =========================
+# Core scientific stack
+# =========================
+numpy>=1.26.4,<3.0.0
+pandas>=2.2,<2.4
+scikit-learn>=1.5,<1.9
+matplotlib>=3.8,<3.11
+
+# =========================
+# NLP / ML
+# =========================
+transformers>=4.40,<4.58
+accelerate>=0.26.0
+datasets>=2.18.0
+nltk>=3.8,<4.0
+spacy>=3.7,<3.9
+pyspellchecker>=0.7.0
+optuna>=4.0,<5.0
+
+# =========================
+# API
+# =========================
+# fastapi>=0.110,<1.0
+#conda install -c conda-forge fasttext
+uvicorn[standard]>=0.23
+requests>=2.31.0
+
+# =========================
+# MLOps
+# =========================
+mlflow>=2.10,<3.9
+zenml>=0.93,<0.100
+
+# =========================
+# Utils
+# =========================
+python-dotenv>=1.0.0
+
+# =========================
+# Data Version Control
+# =========================
+dvc>=3.64.0
+
+
+
+# =========================
+# CUDA - Installation PyTorch avec support GPU
+# =========================
+# IMPORTANT: PyTorch doit être installé depuis pytorch.org pour avoir le support CUDA
+# 
+# Étapes d'installation:
+# 1. pip install --upgrade pip
+# 2. Vérifier votre version CUDA: nvidia-smi
+# 3. Installer PyTorch avec CUDA approprié:
+#    - CUDA 11.8: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#    - CUDA 12.1: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#    - CUDA 12.4: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+# 4. Vérifier: python -c "import torch; print(torch.cuda.is_available())"
+#
+# Note: Le driver CUDA 13.1 est compatible avec PyTorch CUDA 11.8, 12.1, ou 12.4
